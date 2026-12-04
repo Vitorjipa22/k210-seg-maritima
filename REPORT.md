@@ -170,7 +170,7 @@ Na época 1, o mIoU de validação já é 0,9255 (IoU 0,819 / 0,976 / 0,982) e a
 **O que não começou bom:** o IoU do obstáculo (0,819 na época 1, ~0,89 no melhor ponto, oscilando entre ~0,81 e ~0,90) é a classe difícil e a que mais separa um modelo bom de um ruim. Portanto, as métricas altas **não** significam que o problema seja trivial: refletem classes grandes e fáceis, transferência do ImageNet e uma validação parecida com o treino. O número mais honesto do projeto é o IoU do obstáculo, e o desempenho em água de outro tipo (piscina) não foi medido.
 
 ### 6.2 Experimento de controle: pesos iniciando do zero (sem ImageNet)
-Para testar a explicação de 6.1, o mesmo treino foi repetido **sem pesos pré-treinados** (`INIT_WEIGHTS=none`, `train.py`): mesmos dados, mesma divisão, mesmos hiperparâmetros, 40 épocas, mesma semente da cabeça. Log em `train_scratch.log`; pesos em `model/scratch.weights.h5` (não usados na placa).
+Para testar a explicação de 6.1, o mesmo treino foi repetido **sem pesos pré-treinados** (`INIT_WEIGHTS=none`, `train.py`): mesmos dados, mesma divisão, mesmos hiperparâmetros, 40 épocas, mesma semente da cabeça. Log em `train_scratch.log`; pesos em `model/scratch.weights.h5` (não usados na placa; não fazem parte do repositório). Gráfico comparativo: `results/07_controle_sem_imagenet.png` (perda de validação em escala log, mIoU e IoU do obstáculo por época, com e sem ImageNet); números: `results/metrics_controle.json`; ambos gerados por `plot_controle.py`.
 
 | | Com ImageNet (modelo final) | Do zero (controle) |
 |---|---|---|
@@ -255,6 +255,7 @@ Foram executadas **12 imagens de validação** na placa (`hw_eval.py`, `results/
 | `01_treino.png` | Dois painéis: perda (treino e validação) por época e IoU de obstáculo, água, céu e mIoU por época, com o melhor mIoU (0,958) marcado na época 23. O IoU de obstáculo oscila entre ~0,81 e ~0,90; água e céu ficam acima de 0,97. Depois da época 23 o mIoU oscila perto de 0,95 sem melhorar. Gráfico conferido visualmente. A acurácia de pixel só está no `train.log` |
 | `02_degradacao.png` | Métricas por versão do modelo (float, TFLite, kmodel quantizado) |
 | `03_exemplos.png` | Exemplos de imagens com a máscara real e a prevista |
+| `07_controle_sem_imagenet.png` | Comparação do treino com ImageNet e do controle sem pré-treino: perda de validação (log), mIoU e IoU do obstáculo por época; melhores pontos marcados. Uma execução de cada. Figura conferida visualmente |
 | `04_piores_casos.png` | As 6 piores imagens de validação, escolhidas pelo mIoU da imagem **no modelo Keras float (PC)**. Colunas Keras float32 e kmodel simulado: calculadas no PC. Coluna "K210 (hardware)": só aparece nas imagens que estão entre as 12 rodadas na placa; nas demais fica vazia. A figura é montada no PC pelo `make_figures.py` e **não foi gerada inteira na K210** (número de piores com coluna da K210 preenchida: **não conferido**) |
 | `06_simulacao_camera.png` | Imagens do dataset injetadas no lugar do quadro da câmera, com o resultado calculado **na K210** (grade 10×14), mostrando também os milissegundos do `forward` |
 | `cam/teste1_overlay.png` | Foto tirada com a câmera real da placa e o resultado sobreposto |
@@ -331,8 +332,8 @@ k210-seg/
 ├─ export_trained.py         pesos → trained.tflite + imagens de calibração
 ├─ eval_common.py, eval_float.py, eval_kmodel.py   métricas (float, kmodel simulado)
 ├─ hw_eval.py                executa imagens de validação na K210
-├─ make_figures.py, plot_training.py               figuras
-├─ sim_camera.py, show_cam.py                      simulação de câmera e figura da câmera
+├─ make_figures.py, plot_training.py, plot_controle.py   figuras (treino; comparação com/sem ImageNet)
+├─ sim_camera.py                                   simulação de câmera (imagens do dataset no lugar da câmera)
 ├─ viewer.py                 página local: câmera (stream) ou imagem enviada, processadas na K210
 ├─ model/                    build_model.py, best.weights.h5, trained.{tflite,kmodel,kfpkg}
 ├─ convert/                  to_kmodel.py (ncc), make_kfpkg.py, safe_unzip.py

@@ -1,0 +1,50 @@
+{
+ "Com ImageNet (modelo final)": {
+  "epocas": 40,
+  "melhor_epoca": 23,
+  "melhor_mIoU": 0.9581,
+  "IoU_obstaculo_agua_ceu_no_melhor": [
+   0.895,
+   0.987,
+   0.993
+  ],
+  "acc_pixel_no_melhor": 0.9914,
+  "epoca1": {
+   "loss_treino": 0.1786,
+   "loss_val": 0.1335,
+   "mIoU": 0.9255
+  },
+  "epoca_final": {
+   "loss_treino": 0.0263,
+   "loss_val": 0.0323,
+   "mIoU": 0.9534
+  },
+  "primeira_epoca_mIoU_ge_0.90": 1,
+  "primeira_epoca_mIoU_ge_0.95": 4,
+  "tempo_total_s": 642.0
+ },
+ "Do zero (controle)": {
+  "epocas": 40,
+  "melhor_epoca": 27,
+  "melhor_mIoU": 0.9139,
+  "IoU_obstaculo_agua_ceu_no_melhor": [
+   0.786,
+   0.968,
+   0.987
+  ],
+  "acc_pixel_no_melhor": 0.9809,
+  "epoca1": {
+   "loss_treino": 0.3878,
+   "loss_val": 1.0998,
+   "mIoU": 0.1713
+  },
+  "epoca_final": {
+   "loss_treino": 0.0648,
+   "loss_val": 0.0603,
+   "mIoU": 0.9016
+  },
+  "primeira_epoca_mIoU_ge_0.90": 9,
+  "primeira_epoca_mIoU_ge_0.95": null,
+  "tempo_total_s": 703.0
+ }
+}

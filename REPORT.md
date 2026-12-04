@@ -175,7 +175,7 @@ Para testar a explicação de 6.1, o mesmo treino foi repetido **sem pesos pré-
 | Estágio | mIoU com ImageNet | mIoU do zero |
 |---|---|---|
 | Keras float32 | 0,9581 | 0,9139 |
-| kmodel uint8 (simulado) | 0,9574 | 0,9242 |
+| kmodel uint8 (simulado) | 0,9573 | 0,9242 |
 
 No controle, a quantização *subiu* o mIoU em 1,03 p.p. (obstáculo +2,51 p.p.), contra −0,08 p.p. no modelo final. Com uma execução e 132 imagens, não se deve interpretar isso como ganho real da quantização; é variação da quantização em um modelo menos confiante nas bordas. Concordância de pixels kmodel×float: 99,21%. Observação do `ncc compile`: o modelo final avisa `Conv2D_1` e `Conv2D_5` com "Fallback to float conv2d due to weights divergence" e usa 1 290 240 B de memória de trabalho; o controle não teve esse aviso e usou 573 440 B. A causa da diferença de memória não foi investigada (o experimento com outro limiar de quantização não rodou, pois `to_kmodel.py` não expõe essa opção).
 

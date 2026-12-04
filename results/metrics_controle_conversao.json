@@ -1,0 +1,25 @@
+{
+ "Keras float32": {
+  "mIoU": 0.9138920606440516,
+  "IoU_obstaculo": 0.7860983294988477,
+  "IoU_agua": 0.968466306203111,
+  "IoU_ceu": 0.9871115462301958,
+  "acc_pixel": 0.9808884712132718
+ },
+ "TFLite float32": {
+  "mIoU": 0.9138920606440516,
+  "IoU_obstaculo": 0.7860983294988477,
+  "IoU_agua": 0.968466306203111,
+  "IoU_ceu": 0.9871115462301958,
+  "acc_pixel": 0.9808884712132718
+ },
+ "kmodel uint8 (simulado)": {
+  "mIoU": 0.9241714365146022,
+  "IoU_obstaculo": 0.8112090304416292,
+  "IoU_agua": 0.9741933626858471,
+  "IoU_ceu": 0.9871119164163302,
+  "acc_pixel": 0.9835119513497333
+ },
+ "_concordancia_kmodel_vs_float_pixel": 0.9921147862554113,
+ "_ncc_working_memory": "Working memory usage: 573440 B"
+}

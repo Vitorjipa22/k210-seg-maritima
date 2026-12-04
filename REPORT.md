@@ -170,7 +170,16 @@ Na época 1, o mIoU de validação já é 0,9255 (IoU 0,819 / 0,976 / 0,982) e a
 **O que não começou bom:** o IoU do obstáculo (0,819 na época 1, ~0,89 no melhor ponto, oscilando entre ~0,81 e ~0,90) é a classe difícil e a que mais separa um modelo bom de um ruim. Portanto, as métricas altas **não** significam que o problema seja trivial: refletem classes grandes e fáceis, transferência do ImageNet e uma validação parecida com o treino. O número mais honesto do projeto é o IoU do obstáculo, e o desempenho em água de outro tipo (piscina) não foi medido.
 
 ### 6.2 Experimento de controle: pesos iniciando do zero (sem ImageNet)
-Para testar a explicação de 6.1, o mesmo treino foi repetido **sem pesos pré-treinados** (`INIT_WEIGHTS=none`, `train.py`): mesmos dados, mesma divisão, mesmos hiperparâmetros, 40 épocas, mesma semente da cabeça. Log em `train_scratch.log`; pesos em `model/scratch.weights.h5` (não usados na placa; não fazem parte do repositório). Gráfico comparativo: `results/07_controle_sem_imagenet.png` (perda de validação em escala log, mIoU e IoU do obstáculo por época, com e sem ImageNet); números: `results/metrics_controle.json`; ambos gerados por `plot_controle.py`.
+Para testar a explicação de 6.1, o mesmo treino foi repetido **sem pesos pré-treinados** (`INIT_WEIGHTS=none`, `train.py`): mesmos dados, mesma divisão, mesmos hiperparâmetros, 40 épocas, mesma semente da cabeça. Log em `train_scratch.log`; pesos em `model/scratch.weights.h5` (não usados na placa; não fazem parte do repositório). Conversão do controle (só no PC, **não foi executado na placa**; `eval_controle.py`, `results/metrics_controle_conversao.json`, figuras `08_degradacao_controle.png` e `09_exemplos_controle.png`), mesmo ncc e mesma calibração do modelo final, simulador `ncc infer` nas 132 imagens de validação:
+
+| Estágio | mIoU com ImageNet | mIoU do zero |
+|---|---|---|
+| Keras float32 | 0,9581 | 0,9139 |
+| kmodel uint8 (simulado) | 0,9574 | 0,9242 |
+
+No controle, a quantização *subiu* o mIoU em 1,03 p.p. (obstáculo +2,51 p.p.), contra −0,08 p.p. no modelo final. Com uma execução e 132 imagens, não se deve interpretar isso como ganho real da quantização; é variação da quantização em um modelo menos confiante nas bordas. Concordância de pixels kmodel×float: 99,21%. Observação do `ncc compile`: o modelo final avisa `Conv2D_1` e `Conv2D_5` com "Fallback to float conv2d due to weights divergence" e usa 1 290 240 B de memória de trabalho; o controle não teve esse aviso e usou 573 440 B. A causa da diferença de memória não foi investigada (o experimento com outro limiar de quantização não rodou, pois `to_kmodel.py` não expõe essa opção).
+
+Gráfico comparativo: `results/07_controle_sem_imagenet.png` (perda de validação em escala log, mIoU e IoU do obstáculo por época, com e sem ImageNet); números: `results/metrics_controle.json`; ambos gerados por `plot_controle.py`.
 
 | | Com ImageNet (modelo final) | Do zero (controle) |
 |---|---|---|
@@ -255,6 +264,8 @@ Foram executadas **12 imagens de validação** na placa (`hw_eval.py`, `results/
 | `01_treino.png` | Dois painéis: perda (treino e validação) por época e IoU de obstáculo, água, céu e mIoU por época, com o melhor mIoU (0,958) marcado na época 23. O IoU de obstáculo oscila entre ~0,81 e ~0,90; água e céu ficam acima de 0,97. Depois da época 23 o mIoU oscila perto de 0,95 sem melhorar. Gráfico conferido visualmente. A acurácia de pixel só está no `train.log` |
 | `02_degradacao.png` | Métricas por versão do modelo (float, TFLite, kmodel quantizado) |
 | `03_exemplos.png` | Exemplos de imagens com a máscara real e a prevista |
+| `08_degradacao_controle.png` | Keras float → kmodel uint8 (simulado), com e sem ImageNet; simulador, não a placa |
+| `09_exemplos_controle.png` | Mesmas imagens de validação: máscara real, modelo final e controle (kmodel simulado) |
 | `07_controle_sem_imagenet.png` | Comparação do treino com ImageNet e do controle sem pré-treino: perda de validação (log), mIoU e IoU do obstáculo por época; melhores pontos marcados. Uma execução de cada. Figura conferida visualmente |
 | `04_piores_casos.png` | As 6 piores imagens de validação, escolhidas pelo mIoU da imagem **no modelo Keras float (PC)**. Colunas Keras float32 e kmodel simulado: calculadas no PC. Coluna "K210 (hardware)": só aparece nas imagens que estão entre as 12 rodadas na placa; nas demais fica vazia. A figura é montada no PC pelo `make_figures.py` e **não foi gerada inteira na K210** (número de piores com coluna da K210 preenchida: **não conferido**) |
 | `06_simulacao_camera.png` | Imagens do dataset injetadas no lugar do quadro da câmera, com o resultado calculado **na K210** (grade 10×14), mostrando também os milissegundos do `forward` |

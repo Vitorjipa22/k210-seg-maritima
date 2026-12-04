@@ -80,7 +80,7 @@ Para repetir o treino **sem** os pesos do ImageNet (experimento de controle da s
 ```powershell
 $env:INIT_WEIGHTS = "none" ; python train.py 40 ; Remove-Item Env:INIT_WEIGHTS     # Linux: INIT_WEIGHTS=none python train.py 40
 ```
-Figuras e métricas: `python eval_float.py`, `python eval_kmodel.py` (precisa dos arquivos de `ncc infer`), `python make_figures.py`, `python plot_training.py`, `python plot_controle.py` (compara os dois logs de treino).
+Figuras e métricas: `python eval_float.py`, `python eval_kmodel.py` (precisa dos arquivos de `ncc infer`), `python make_figures.py`, `python plot_training.py`, `python plot_controle.py` (compara os dois logs de treino), `python eval_controle.py` (conversão e exemplos do controle; ~5 min, usa Docker no Linux).
 
 **Variáveis úteis:** `MODEL_W` / `MODEL_H` (resolução, padrão 224×160), `TRAIN_THREADS` (threads do treino, padrão 6; diminua se o computador ficar lento).
 

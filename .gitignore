@@ -35,3 +35,6 @@ show_cam.py
 view/
 WhatsApp*
 Imagem arrastada*
+model/scratch.tflite
+model/scratch.kmodel
+results/ncc_out_scratch/

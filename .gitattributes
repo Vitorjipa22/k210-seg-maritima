@@ -1,0 +1,17 @@
+# Código e texto sempre com LF (o main.py vai byte a byte para a placa; o git do Windows não deve converter)
+*.py   text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+*.log  text eol=lf
+*.json text eol=lf
+*.sh   text eol=lf
+# binários
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.npz    binary
+*.h5     binary
+*.tflite binary
+*.kmodel binary
+*.kfpkg  binary
+*.bin    binary

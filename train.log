@@ -1,0 +1,49 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796221498.653046   36285 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796221499.477865   36285 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+./model/build_model.py:17: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = tf.keras.applications.MobileNet(
+./.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+ep 1/40 loss 0.1786 vloss 0.1335 val mIoU 0.9255 IoU[obst,agua,ceu] [0.819 0.976 0.982] acc 0.9836 t 22s
+ep 2/40 loss 0.0725 vloss 0.0715 val mIoU 0.9442 IoU[obst,agua,ceu] [0.862 0.981 0.99 ] acc 0.9882 t 38s
+ep 3/40 loss 0.0586 vloss 0.0552 val mIoU 0.9350 IoU[obst,agua,ceu] [0.838 0.979 0.988] acc 0.9861 t 54s
+ep 4/40 loss 0.0527 vloss 0.0538 val mIoU 0.9511 IoU[obst,agua,ceu] [0.878 0.984 0.991] acc 0.9900 t 70s
+ep 5/40 loss 0.0468 vloss 0.0443 val mIoU 0.9319 IoU[obst,agua,ceu] [0.83  0.975 0.991] acc 0.9853 t 86s
+ep 6/40 loss 0.0454 vloss 0.0471 val mIoU 0.9251 IoU[obst,agua,ceu] [0.815 0.97  0.991] acc 0.9836 t 101s
+ep 7/40 loss 0.0423 vloss 0.0418 val mIoU 0.9504 IoU[obst,agua,ceu] [0.875 0.984 0.992] acc 0.9898 t 117s
+ep 8/40 loss 0.0392 vloss 0.0388 val mIoU 0.9441 IoU[obst,agua,ceu] [0.86  0.98  0.992] acc 0.9882 t 133s
+ep 9/40 loss 0.0381 vloss 0.0380 val mIoU 0.9512 IoU[obst,agua,ceu] [0.877 0.984 0.992] acc 0.9899 t 148s
+ep 10/40 loss 0.0378 vloss 0.0414 val mIoU 0.9337 IoU[obst,agua,ceu] [0.834 0.975 0.992] acc 0.9859 t 164s
+ep 11/40 loss 0.0359 vloss 0.0365 val mIoU 0.9486 IoU[obst,agua,ceu] [0.871 0.984 0.992] acc 0.9893 t 180s
+ep 12/40 loss 0.0345 vloss 0.0453 val mIoU 0.9238 IoU[obst,agua,ceu] [0.809 0.973 0.989] acc 0.9834 t 196s
+ep 13/40 loss 0.0341 vloss 0.0374 val mIoU 0.9458 IoU[obst,agua,ceu] [0.865 0.982 0.99 ] acc 0.9884 t 211s
+ep 14/40 loss 0.0334 vloss 0.0371 val mIoU 0.9424 IoU[obst,agua,ceu] [0.857 0.98  0.991] acc 0.9876 t 227s
+ep 15/40 loss 0.0327 vloss 0.0362 val mIoU 0.9482 IoU[obst,agua,ceu] [0.871 0.983 0.99 ] acc 0.9890 t 243s
+ep 16/40 loss 0.0317 vloss 0.0357 val mIoU 0.9540 IoU[obst,agua,ceu] [0.885 0.985 0.992] acc 0.9904 t 259s
+ep 17/40 loss 0.0317 vloss 0.0347 val mIoU 0.9522 IoU[obst,agua,ceu] [0.88  0.985 0.992] acc 0.9901 t 275s
+ep 18/40 loss 0.0301 vloss 0.0384 val mIoU 0.9360 IoU[obst,agua,ceu] [0.84  0.978 0.99 ] acc 0.9863 t 291s
+ep 19/40 loss 0.0309 vloss 0.0351 val mIoU 0.9504 IoU[obst,agua,ceu] [0.875 0.982 0.993] acc 0.9898 t 306s
+ep 20/40 loss 0.0302 vloss 0.0328 val mIoU 0.9558 IoU[obst,agua,ceu] [0.888 0.986 0.993] acc 0.9910 t 322s
+ep 21/40 loss 0.0298 vloss 0.0351 val mIoU 0.9449 IoU[obst,agua,ceu] [0.861 0.981 0.992] acc 0.9885 t 338s
+ep 22/40 loss 0.0291 vloss 0.0335 val mIoU 0.9508 IoU[obst,agua,ceu] [0.876 0.984 0.992] acc 0.9897 t 353s
+ep 23/40 loss 0.0289 vloss 0.0329 val mIoU 0.9581 IoU[obst,agua,ceu] [0.895 0.987 0.993] acc 0.9914 t 369s
+ep 24/40 loss 0.0288 vloss 0.0326 val mIoU 0.9511 IoU[obst,agua,ceu] [0.877 0.985 0.992] acc 0.9899 t 385s
+ep 25/40 loss 0.0280 vloss 0.0327 val mIoU 0.9547 IoU[obst,agua,ceu] [0.886 0.985 0.993] acc 0.9908 t 401s
+ep 26/40 loss 0.0283 vloss 0.0326 val mIoU 0.9518 IoU[obst,agua,ceu] [0.879 0.985 0.992] acc 0.9900 t 416s
+ep 27/40 loss 0.0280 vloss 0.0325 val mIoU 0.9536 IoU[obst,agua,ceu] [0.883 0.985 0.993] acc 0.9904 t 432s
+ep 28/40 loss 0.0276 vloss 0.0326 val mIoU 0.9518 IoU[obst,agua,ceu] [0.879 0.986 0.991] acc 0.9900 t 448s
+ep 29/40 loss 0.0270 vloss 0.0322 val mIoU 0.9550 IoU[obst,agua,ceu] [0.887 0.986 0.993] acc 0.9907 t 463s
+ep 30/40 loss 0.0273 vloss 0.0325 val mIoU 0.9523 IoU[obst,agua,ceu] [0.88  0.985 0.992] acc 0.9901 t 479s
+ep 31/40 loss 0.0270 vloss 0.0325 val mIoU 0.9554 IoU[obst,agua,ceu] [0.888 0.987 0.992] acc 0.9908 t 495s
+ep 32/40 loss 0.0272 vloss 0.0326 val mIoU 0.9535 IoU[obst,agua,ceu] [0.883 0.986 0.992] acc 0.9903 t 511s
+ep 33/40 loss 0.0271 vloss 0.0317 val mIoU 0.9558 IoU[obst,agua,ceu] [0.889 0.986 0.992] acc 0.9908 t 526s
+ep 34/40 loss 0.0263 vloss 0.0323 val mIoU 0.9532 IoU[obst,agua,ceu] [0.882 0.986 0.992] acc 0.9903 t 542s
+ep 35/40 loss 0.0266 vloss 0.0321 val mIoU 0.9564 IoU[obst,agua,ceu] [0.89  0.987 0.992] acc 0.9910 t 558s
+ep 36/40 loss 0.0259 vloss 0.0322 val mIoU 0.9541 IoU[obst,agua,ceu] [0.885 0.986 0.992] acc 0.9905 t 574s
+ep 37/40 loss 0.0265 vloss 0.0320 val mIoU 0.9546 IoU[obst,agua,ceu] [0.886 0.986 0.992] acc 0.9906 t 589s
+ep 38/40 loss 0.0266 vloss 0.0322 val mIoU 0.9518 IoU[obst,agua,ceu] [0.879 0.985 0.992] acc 0.9900 t 606s
+ep 39/40 loss 0.0267 vloss 0.0319 val mIoU 0.9545 IoU[obst,agua,ceu] [0.885 0.986 0.992] acc 0.9906 t 624s
+ep 40/40 loss 0.0263 vloss 0.0323 val mIoU 0.9534 IoU[obst,agua,ceu] [0.883 0.986 0.992] acc 0.9903 t 642s
+best val mIoU 0.9580725174770697

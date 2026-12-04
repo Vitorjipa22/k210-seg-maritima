@@ -1,0 +1,36 @@
+# ambientes e caches
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+
+# dataset e dados derivados (baixe com: python data/get_mastr.py ; gere com: python train_prepare.py)
+data/*
+!data/get_mastr.py
+!data/calib_mastr/
+
+# ncc baixado (python tools/get_tools.py) e firmwares/binarios de terceiros baixados
+tools/*
+!tools/get_tools.py
+
+# artefatos de testes e de experimentos paralelos (não usados na placa final)
+model/scratch.weights.h5
+model/model.tflite
+model/model_*.kmodel
+model/model_*.kfpkg
+model/v_*
+model/_*
+archive_256x192/
+
+# helpers do smoke test inicial (obsoletos) e fotos pessoais
+board/send.py
+board/run_kmodel.py
+board/compare.py
+board/main_original_backup_*.py
+board/out.txt
+convert/make_calib.py
+convert/to_kmodel.sh
+view/
+WhatsApp*
+Imagem arrastada*

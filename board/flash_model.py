@@ -22,6 +22,11 @@ if not exe:
 port = k210util.find_port()
 cmd = [exe, "-p", port, "-b", "1500000", "-B", "dan", pkg]
 print("Vai gravar %s na flash da K210 (%s) em 0x300000:\n  %s" % (pkg, port, " ".join(cmd)))
-if "--yes" not in sys.argv and input("Continuar? [s/N] ").strip().lower() not in ("s", "sim", "y", "yes"):
-    raise SystemExit("cancelado")
+if "--yes" not in sys.argv:
+    try:
+        ok = input("Continuar? [s/N] ").strip().lower() in ("s", "sim", "y", "yes")
+    except EOFError:                       # sem terminal interativo: não grava, a menos que use --yes
+        ok = False
+    if not ok:
+        raise SystemExit("cancelado (nada foi gravado)")
 raise SystemExit(subprocess.call(cmd))

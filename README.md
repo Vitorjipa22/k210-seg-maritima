@@ -1,5 +1,9 @@
 # Segmentação marítima na K210 (MobileNetV1 + MaSTr1325)
 
+![Inferência: imagem, máscara real, Keras float32, kmodel uint8 simulado e K210 (hardware)](results/03_exemplos.png)
+
+*Imagens de validação do MaSTr1325: a última coluna é a saída real da K210. Laranja = obstáculo, azul = água, verde = céu.*
+
 Segmentação semântica em 3 classes (**obstáculo, água, céu**) rodando **inteiramente numa placa Kendryte K210**
 (câmera → redução → KPU → argmax), com a MobileNetV1 (α=0,5, entrada 224×160) treinada no MaSTr1325, o dataset usado pela WaSR.
 

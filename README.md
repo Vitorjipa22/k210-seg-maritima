@@ -27,7 +27,7 @@ no conector "OLED" da pyBase, cabo USB. Firmware MaixPy v0.6.3 já gravado na pl
 
 **Usar a placa e a página** (`flash_model`, `install`, `viewer`) deve funcionar nos três sistemas. **Converter um modelo novo** (`ncc`) funciona no Windows e no Linux x86_64.
 O `tools/get_tools.py` não baixa o `ncc` no macOS (não há build); no Mac use o `model/trained.kfpkg` que já está no repositório, ou converta em outra máquina. Em CPU ARM com Docker, os scripts de conversão pedem `--platform linux/amd64` (emulação, não testado).
-Treinar (TensorFlow) é o passo mais pesado; está pensado para CPU e leva ~11 min em um computador de 6 núcleos.
+**No macOS o `requirements.txt` não instala**: ele fixa `tensorflow-cpu`, que não tem pacote para Mac (conferido com `uv pip compile`); o `requirements-board.txt` (placa e página) resolve normalmente. Para treinar num Mac seria preciso trocar por `tensorflow` (não testado). Treinar é o passo mais pesado; está pensado para CPU e leva ~11 min em um computador de 6 núcleos.
 
 ## Instalação
 

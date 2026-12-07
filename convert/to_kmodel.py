@@ -16,6 +16,8 @@ from make_kfpkg import make_kfpkg
 
 VER = "0.2.0-beta4"
 WIN = platform.system() == "Windows"
+# O ncc é um binário Linux x86_64: em CPU ARM (Mac M1/M2, Linux ARM) o Docker precisa emulá-lo (não testado)
+PLAT = ["--platform", "linux/amd64"] if platform.machine().lower() in ("arm64", "aarch64") else []
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--tflite", default="model/trained.tflite")
@@ -40,7 +42,7 @@ if WIN or a.native:
 else:
     if not shutil.which("docker"):
         raise SystemExit("Docker não encontrado. Instale o Docker ou use --native para rodar o ncc direto.")
-    cmd = ["docker", "run", "--rm", "--network", "none", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+    cmd = ["docker", "run", "--rm", *PLAT, "--network", "none", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
            "--memory", "4g", "-u", "%d:%d" % (os.getuid(), os.getgid()),
            "-v", os.path.abspath(ncc_dir) + ":/opt/ncc:ro", "-v", os.getcwd() + ":/work", "-w", "/work",
            "ubuntu:24.04", "/opt/ncc/ncc"] + args

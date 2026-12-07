@@ -18,26 +18,37 @@ As figuras estão em `results/` e a foto da montagem em `docs/montagem_hardware.
 **Hardware** (o usado no projeto): placa K210 Sipeed M1 com câmera, base 01Studio pyBase, OLED SSD1306 0,96" I2C (SCL=IO27, SDA=IO28)
 no conector "OLED" da pyBase, cabo USB. Firmware MaixPy v0.6.3 já gravado na placa.
 
-**Windows 10/11 (64 bits):**
-1. **Python 3.12 de 64 bits** (python.org). Outras versões (3.13+) podem não ter pacotes do TensorFlow.
-2. **Git** (opcional, para clonar).
-3. **Driver USB-serial da placa.** O Windows costuma instalar sozinho; se em *Gerenciador de Dispositivos → Portas (COM e LPT)* não aparecer
-   uma porta nova (CP210x ou CH340) ao ligar a placa, instale o driver CP210x da Silicon Labs.
-4. **Docker não é necessário** no Windows (o `ncc.exe` roda direto).
+| | Windows 10/11 (64 bits) | Linux | macOS |
+|---|---|---|---|
+| Python 3.12 (64 bits) | python.org | `python3.12` do gerenciador de pacotes | python.org ou Homebrew |
+| Driver USB-serial | CP210x da Silicon Labs, se a porta COM não aparecer | já vem no kernel; usuário no grupo `dialout` | CP210x da Silicon Labs, se `/dev/cu.*` não aparecer |
+| Docker (só para converter modelo) | não precisa (`ncc.exe` direto) | necessário (roda o `ncc` isolado) | ver nota abaixo |
+| Testado? | **não** | **sim** (Fedora, com a placa real) | **não** |
 
-No Linux: Python 3.12 e Docker (usado para rodar o `ncc` isolado); o usuário precisa estar no grupo `dialout`.
+**Usar a placa e a página** (`flash_model`, `install`, `viewer`) deve funcionar nos três sistemas. **Converter um modelo novo** (`ncc`) funciona no Windows e no Linux x86_64.
+O `tools/get_tools.py` não baixa o `ncc` no macOS (não há build); no Mac use o `model/trained.kfpkg` que já está no repositório, ou converta em outra máquina. Em CPU ARM com Docker, os scripts de conversão pedem `--platform linux/amd64` (emulação, não testado).
+Treinar (TensorFlow) é o passo mais pesado; está pensado para CPU e leva ~11 min em um computador de 6 núcleos.
 
 ## Instalação
 
 ```powershell
+# Windows (PowerShell)
 git clone <url-do-repositório> k210-seg
 cd k210-seg
 py -3.12 -m venv .venv
-.venv\Scripts\activate            # PowerShell. Se der erro de política de execução: Set-ExecutionPolicy -Scope Process Bypass
+.venv\Scripts\activate            # se der erro de política de execução: Set-ExecutionPolicy -Scope Process Bypass
 pip install -r requirements-board.txt     # só usar a placa e a página (leve)
 # ou, para também treinar/converter:  pip install -r requirements.txt   (inclui o TensorFlow, ~600 MB)
 ```
-No Linux/macOS: `python3.12 -m venv .venv && source .venv/bin/activate`.
+```bash
+# Linux / macOS
+git clone <url-do-repositório> k210-seg
+cd k210-seg
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-board.txt     # ou requirements.txt para treinar/converter
+```
+Nos exemplos abaixo os comandos são iguais nos três sistemas; só mudam a ativação do ambiente, o nome da porta e a forma de definir variáveis de ambiente.
+Quem só quer **ver os resultados** não precisa instalar nada: abra o [REPORT.md](REPORT.md) e as figuras em `results/`.
 
 **Porta serial.** Os scripts acham a placa sozinhos (adaptadores CP210x, CH340, FTDI). Se houver mais de uma porta candidata, ou nenhuma for achada:
 ```powershell
@@ -84,6 +95,18 @@ Figuras e métricas: `python eval_float.py`, `python eval_kmodel.py` (precisa do
 
 **Variáveis úteis:** `MODEL_W` / `MODEL_H` (resolução, padrão 224×160), `TRAIN_THREADS` (threads do treino, padrão 6; diminua se o computador ficar lento).
 
+## Arquivos grandes (Drive)
+
+Os modelos finais (kmodel, kfpkg, tflite, pesos) **estão no git** (~4 MB). Só o cache do dataset já reduzido não cabe, e **não é necessário**: `data/get_mastr.py` + `train_prepare.py` o regeneram. Para pular o download e o pré-processamento, baixe do Drive e coloque em `data/`:
+
+| Arquivo | Tamanho | SHA256 |
+|---|---|---|
+| `mastr_224x160.npz` (usado pelo treino e pelas avaliações) | 66,6 MB | `47bed0219eb7d5310f99d33223b06fa2028c0b5eb8250b05521c1256caf80a52` |
+| `mastr_256x192.npz` (experimento antigo, só com `MODEL_W=256 MODEL_H=192`) | 85,4 MB | `e579e1a5d2ab0d355a98a816a34b24f6b2ed355d4e79c7eca95c4cdd68cbd7ec` |
+
+Link: **<LINK_DO_DRIVE>** (a preencher). Confira o hash: `sha256sum data/mastr_224x160.npz` (Linux/macOS: `shasum -a 256`; Windows: `Get-FileHash data\mastr_224x160.npz`).
+Esses arquivos derivam do MaSTr1325; use-os apenas conforme os termos do dataset.
+
 ## Cuidados importantes
 
 - **Nunca use `kflash -A arquivo.kmodel`.** No kflash instalado, `-A` é o endereço de **apagamento**: isso já apagou o firmware MaixPy uma vez.
@@ -93,7 +116,7 @@ Figuras e métricas: `python eval_float.py`, `python eval_kmodel.py` (precisa do
 - **O kmodel precisa caber na memória junto com a câmera.** 224×160 α=0,5 usa 1,29 MB e funciona; 320×240 α=0,5 (2,76 MB) não carrega. Veja a seção 4 do relatório.
 - O LCD colorido 320×240 não funcionou neste projeto (causa não diagnosticada); o display usado é o OLED.
 
-## Problemas comuns no Windows
+## Problemas comuns
 
 | Sintoma | O que fazer |
 |---|---|
@@ -102,11 +125,12 @@ Figuras e métricas: `python eval_float.py`, `python eval_kmodel.py` (precisa do
 | `a placa não voltou ao REPL` | Aperte RST na placa e rode o script de novo. |
 | Acentos viram `?` no terminal | Os scripts forçam UTF-8; use o Windows Terminal ou o PowerShell atual. |
 | `ncc.exe` bloqueado pelo antivírus | Ele vem do release oficial do nncase (`kendryte/nncase`, v0.2.0-beta4) e o SHA256 é conferido pelo `tools/get_tools.py`. |
+| `Permission denied` na porta (Linux) | Adicione o usuário ao grupo `dialout` e faça logout/login. No macOS use a porta `/dev/cu.*` (defina `K210_PORT`). |
 | `pip` não acha o TensorFlow | Confirme que o Python é 3.12 de 64 bits (`python --version`, `python -c "import struct;print(struct.calcsize('P')*8)"`). |
 
 ## Status dos testes
 
-Desenvolvido e testado em **Linux** com a placa real. **Não foi testado em um Windows de verdade**: foi conferido que as dependências resolvem para Windows
+Desenvolvido e testado em **Linux** com a placa real. **Não foi testado em Windows nem em macOS**: no Windows foi conferido que as dependências resolvem para Windows
 (`uv pip compile --python-platform windows`) e que o código não usa caminhos nem comandos específicos do Linux (porta serial detectada por pyserial,
 arquivos de texto em UTF-8, servidor da página sem arquivos temporários). Se algo falhar no Windows, anote a mensagem de erro completa.
 
@@ -115,4 +139,4 @@ arquivos de texto em UTF-8, servidor da página sem arquivos temporários). Se a
 - **MaSTr1325:** Bovčon, Muhovič, Perš, Kristan, *The MaSTr1325 dataset for training deep USV obstacle detection models*, IROS 2019 (ViCoS, Univ. de Ljubljana). Não é redistribuído aqui; baixe com `data/get_mastr.py` e confira os termos de uso no site do dataset.
 - **Firmware MaixPy** (`firmware/`): projeto Sipeed MaixPy, incluído só como cópia de recuperação; veja a licença do projeto original.
 - **nncase / ncc:** baixado do release oficial do kendryte/nncase; não é redistribuído aqui.
-- Este repositório ainda **não tem arquivo de licença**; defina uma antes de publicá-lo.
+- O código deste repositório está sob a licença **MIT** (arquivo [LICENSE](LICENSE)). Ela não cobre o firmware MaixPy, o MaSTr1325 nem o ncc, que mantêm as licenças originais.
